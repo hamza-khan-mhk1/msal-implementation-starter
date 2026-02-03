@@ -1,0 +1,54 @@
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Angular
+/dist
+/tmp
+/out-tsc
+.angular/
+.cache/
+
+# Build outputs
+*.js.map
+*.css.map
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files (keep .ts but ignore any with real credentials)
+# environment.prod.ts with real values should not be committed
+*.env
+.env.local
+.env.*.local
+
+# Keep example files but ignore actual environment files with credentials
+src/environments/environment.ts
+src/environments/environment.prod.ts
+# Include the example templates
+!src/environments/environment.example.ts
+!src/environments/environment.prod.example.ts
+
+# Logs
+logs/
+*.log
+
+# Testing
+/coverage
+/.nyc_output
+
+# Misc
+*.tmp
+*.temp

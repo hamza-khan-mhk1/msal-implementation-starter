@@ -1,0 +1,57 @@
+<div class="container">
+  <header>
+    <h1>{{ title }}</h1>
+    <div class="auth-status">
+      <span *ngIf="!isAuthenticated" class="status-badge status-logged-out">Not Authenticated</span>
+      <span *ngIf="isAuthenticated" class="status-badge status-logged-in">Authenticated</span>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="user-info" *ngIf="isAuthenticated">
+      <h2>Welcome, {{ userName }}!</h2>
+    </div>
+
+    <div class="actions">
+      <button *ngIf="!isAuthenticated" (click)="login()" class="btn btn-primary">
+        Login with Microsoft
+      </button>
+
+      <div *ngIf="isAuthenticated" class="button-group">
+        <button (click)="getAccessToken()" class="btn btn-info">
+          Get Access Token
+        </button>
+        <button (click)="callApi()" class="btn btn-success">
+          Call Backend API
+        </button>
+        <button (click)="clearMessages()" class="btn btn-secondary">
+          Clear Messages
+        </button>
+        <button (click)="logout()" class="btn btn-danger">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="messages">
+      <div *ngIf="accessToken" class="message-box token-box">
+        <h3>Access Token:</h3>
+        <div class="token-display">{{ accessToken }}</div>
+      </div>
+
+      <div *ngIf="apiResponse" class="message-box response-box">
+        <h3>API Response:</h3>
+        <pre>{{ apiResponse }}</pre>
+      </div>
+
+      <div *ngIf="error" class="message-box error-box">
+        <h3>Error:</h3>
+        <p>{{ error }}</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Angular + MSAL + .NET Core API Demo</p>
+  </footer>
+</div>
