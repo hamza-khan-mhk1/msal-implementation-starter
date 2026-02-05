@@ -211,6 +211,24 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   /**
+   * Call the public API endpoint (no authentication required)
+   */
+  callPublicApi(): void {
+    this.apiService.callPublicApi().subscribe({
+      next: (response) => {
+        this.apiResponse = JSON.stringify(response, null, 2);
+        this.error = '';
+        console.log('Public API Response:', response);
+      },
+      error: (error) => {
+        console.error('Public API Error:', error);
+        this.error = 'Public API call failed: ' + (error.error?.message || error.message || error.statusText);
+        this.apiResponse = '';
+      }
+    });
+  }
+
+  /**
    * Clear all messages
    */
   clearMessages(): void {

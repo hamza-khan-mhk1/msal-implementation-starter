@@ -23,6 +23,13 @@ export class ApiService {
   }
 
   /**
+   * Call the public API endpoint (no authentication required)
+   */
+  callPublicApi(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/hello/public`);
+  }
+
+  /**
    * Call a protected endpoint
    */
   getProtectedData(accessToken: string): Observable<any> {

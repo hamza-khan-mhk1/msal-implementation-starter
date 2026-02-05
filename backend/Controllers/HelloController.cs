@@ -23,6 +23,10 @@ namespace MsalApi.Controllers
         [HttpGet]
         public IActionResult Get()
         {
+            _logger.LogInformation("=== HelloController.Get() called ===");
+            _logger.LogInformation($"User authenticated: {User.Identity?.IsAuthenticated}");
+            _logger.LogInformation($"User identity name: {User.Identity?.Name}");
+            
             try
             {
                 // Get user information from the token claims
@@ -53,6 +57,26 @@ namespace MsalApi.Controllers
                 _logger.LogError(ex, "Error processing hello request");
                 return StatusCode(500, new { Message = "Internal server error", Error = ex.Message });
             }
+        }
+
+        /// <summary>
+        /// GET api/hello/public
+        /// Public endpoint that doesn't require authentication
+        /// </summary>
+        [HttpGet("public")]
+        [AllowAnonymous]
+        public IActionResult GetPublic()
+        {
+            _logger.LogInformation("=== Public endpoint called ===");
+            _logger.LogInformation("Request Origin: {Origin}", Request.Headers["Origin"].ToString());
+            _logger.LogInformation("Request Method: {Method}", Request.Method);
+            
+            return Ok(new
+            {
+                Message = "Public endpoint - no authentication required!",
+                Timestamp = DateTime.UtcNow,
+                Status = "Success"
+            });
         }
 
         /// <summary>

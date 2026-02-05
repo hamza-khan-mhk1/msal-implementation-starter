@@ -17,6 +17,12 @@
         Login with Microsoft
       </button>
 
+      <div class="button-group">
+        <button (click)="callPublicApi()" class="btn btn-warning">
+          Call Public API (No Auth)
+        </button>
+      </div>
+
       <div *ngIf="isAuthenticated" class="button-group">
         <button (click)="getAccessToken()" class="btn btn-info">
           Get Access Token
